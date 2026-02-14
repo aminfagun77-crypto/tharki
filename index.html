@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ten Years to Us 💜 Happy Valentine's Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background-image: url('background.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 35, 126, 0.5) 0%, rgba(74, 20, 140, 0.6) 50%, rgba(49, 27, 146, 0.5) 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated falling elements */
+        .falling-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 1.5em;
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-1 { left: 10%; animation-duration: 8s; animation-delay: 0s; color: #ec407a; }
+        .heart-2 { left: 20%; animation-duration: 10s; animation-delay: 2s; color: #ab47bc; }
+        .heart-3 { left: 30%; animation-duration: 7s; animation-delay: 4s; color: #ec407a; }
+        .heart-4 { left: 40%; animation-duration: 9s; animation-delay: 1s; color: #f8bbd0; }
+        .heart-5 { left: 50%; animation-duration: 11s; animation-delay: 3s; color: #ec407a; }
+        .heart-6 { left: 60%; animation-duration: 8s; animation-delay: 5s; color: #ab47bc; }
+        .heart-7 { left: 70%; animation-duration: 10s; animation-delay: 2.5s; color: #f8bbd0; }
+        .heart-8 { left: 80%; animation-duration: 9s; animation-delay: 4.5s; color: #ec407a; }
+        .heart-9 { left: 90%; animation-duration: 7.5s; animation-delay: 1.5s; color: #ab47bc; }
+        .heart-10 { left: 15%; animation-duration: 10.5s; animation-delay: 3.5s; color: #f8bbd0; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-5deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
+            75% { transform: translateY(-15px) rotate(-3deg); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: saturate(180%) blur(40px);
+            -webkit-backdrop-filter: saturate(180%) blur(40px);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 0.5px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: -1px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.85;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.85);
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+            font-weight: 400;
+        }
+
+        .kuromi-banner {
+            font-size: 3em;
+            margin-bottom: 15px;
+            animation: scaleIn 1s ease-out;
+        }
+
+        .hearts-banner {
+            font-size: 1.5em;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: saturate(180%) blur(40px);
+            -webkit-backdrop-filter: saturate(180%) blur(40px);
+            padding: 45px;
+            margin-bottom: 30px;
+            border-radius: 28px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 1px 0 rgba(255, 255, 255, 0.03);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section h2 {
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .letter {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: saturate(180%) blur(30px);
+            -webkit-backdrop-filter: saturate(180%) blur(30px);
+            padding: 35px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.9;
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            animation: slideInLeft 0.8s ease-out;
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .letter:nth-child(2) {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .letter:nth-child(3) {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .letter-date {
+            font-style: italic;
+            opacity: 0.75;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .letter p {
+            margin-bottom: 15px;
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .moment {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: saturate(180%) blur(30px);
+            -webkit-backdrop-filter: saturate(180%) blur(30px);
+            padding: 28px;
+            border-radius: 22px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 
+                0 4px 16px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .moment:nth-child(1) { animation-delay: 0.1s; }
+        .moment:nth-child(2) { animation-delay: 0.2s; }
+        .moment:nth-child(3) { animation-delay: 0.3s; }
+        .moment:nth-child(4) { animation-delay: 0.4s; }
+        .moment:nth-child(5) { animation-delay: 0.5s; }
+        .moment:nth-child(6) { animation-delay: 0.6s; }
+
+        .moment:hover {
+            transform: translateY(-6px) scale(1.03);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 0 0.5px rgba(255, 255, 255, 0.15);
+        }
+
+        .moment-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .moment:hover .moment-icon {
+            transform: rotate(360deg) scale(1.15);
+        }
+
+        .moment h3 {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 12px;
+            font-size: 1.3em;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .moment p {
+            opacity: 0.8;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: saturate(180%) blur(40px);
+            -webkit-backdrop-filter: saturate(180%) blur(40px);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 1px 0 rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .photo-card:nth-child(1) { animation-delay: 0.2s; }
+        .photo-card:nth-child(2) { animation-delay: 0.4s; }
+        .photo-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .photo-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 16px 48px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12),
+                0 0 0 0.5px rgba(255, 255, 255, 0.18);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: rgba(255, 255, 255, 0.3);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-placeholder-text {
+            font-size: 0.3em;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .photo-caption {
+            padding: 25px;
+            text-align: center;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 40px;
+        }
+
+        .final-message {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            letter-spacing: -0.3px;
+        }
+
+        .signature {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2em;
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .kuromi-footer {
+            font-size: 2.5em;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            .subtitle { font-size: 1.1em; }
+            .section { padding: 25px; }
+            .letter { padding: 20px; }
+            .photo-gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling hearts animation -->
+    <div class="falling-elements">
+        <div class="falling-heart heart-1">💜</div>
+        <div class="falling-heart heart-2">💕</div>
+        <div class="falling-heart heart-3">💗</div>
+        <div class="falling-heart heart-4">💜</div>
+        <div class="falling-heart heart-5">💕</div>
+        <div class="falling-heart heart-6">💗</div>
+        <div class="falling-heart heart-7">💜</div>
+        <div class="falling-heart heart-8">💕</div>
+        <div class="falling-heart heart-9">💗</div>
+        <div class="falling-heart heart-10">💜</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="kuromi-banner">💜 🖤 💕 🖤 💜</div>
+            <h1>Ten Years of Knowing You</h1>
+            <p class="subtitle">From that little girl to someone incredibly special</p>
+            <div class="hearts-banner">💗 Happy Valentine's Day, Thaarki 💗</div>
+        </header>
+
+        <!-- Love Letters Section -->
+        <div class="section">
+            <h2>💌 Letters from My Heart</h2>
+            
+            <div class="letter">
+                <div class="letter-date">Dear Thaarki,</div>
+                <p>Ten years. That's how long I've known you. From when you were just a little girl to the amazing person you are today. Honestly, I never thought things would turn out this way. You were just someone I knew, someone I watched grow up from a distance.</p>
+                <p>But somewhere along the way, things changed. I started noticing things I never noticed before. Your laugh, the way you smile, how you've become this incredible person. It's weird, isn't it? How life surprises us sometimes.</p>
+                <p>I know your parents are strict, and those few times you came to my house felt like little escapes from the world. No pressure, no judgment, just us hanging out and being ourselves. Those moments meant more to me than you might realize.</p>
+                <p>This Valentine's Day, I just wanted to make something special for you, Thaarki. Because you deserve it. 💜</p>
+            </div>
+
+            <div class="letter">
+                <div class="letter-date">Hey Thaarki,</div>
+                <p>Remember when I said we'd never fall for each other? Yeah, about that... I don't know what's happening, but something feels different now. Maybe it's just me overthinking, or maybe it's something real. I honestly can't tell anymore.</p>
+                <p>Those times you came over to my house - they've become the highlights I look forward to. Your parents being strict made it complicated, but somehow that made those moments even more special. Just talking, laughing, being comfortable around each other without any pretenses.</p>
+                <p>You call me Honey, and I call you Thaarki - it's our thing, you know? These little inside jokes, these comfortable silences, the way we just get each other... it all means something, even if I'm not sure what exactly.</p>
+                <p>I'm not making any big promises or declarations here. I just wanted you to know that you're important to me. More important than I probably let on. 🖤</p>
+            </div>
+
+            <div class="letter">
+                <div class="letter-date">Thaarki,</div>
+                <p>Ten years of watching you grow up, and here we are. Who would've thought? Not me, that's for sure. You were just a little kid back then, and now... well, now you're someone I actually enjoy spending time with.</p>
+                <p>I appreciate every moment you've managed to sneak over to my place. I know it's not easy with your parents being the way they are. But those few times we got to hang out? Those were good times. Really good times.</p>
+                <p>This Valentine's Day thing - I'm not really the romantic type, you know that. But you deserve something special. You deserve to know that someone sees how awesome you've become, even if that person is terrible at expressing it.</p>
+                <p>So here's to you, Thaarki. Here's to whatever this is between us. No labels, no pressure, just... appreciation. For you. 💜💕</p>
+            </div>
+        </div>
+
+        <!-- Special Moments Section -->
+        <div class="section">
+            <h2>🌟 Moments I Remember</h2>
+            <div class="moments-grid">
+                <div class="moment">
+                    <div class="moment-icon">🏠</div>
+                    <h3>Those Visits</h3>
+                    <p>The few times you came to my house. No strict parents around, just us being comfortable and real with each other.</p>
+                </div>
+
+                <div class="moment">
+                    <div class="moment-icon">⏰</div>
+                    <h3>Ten Years</h3>
+                    <p>From that little girl I barely noticed to someone I actually look forward to seeing. Time does weird things, doesn't it?</p>
+                </div>
+
+                <div class="moment">
+                    <div class="moment-icon">💕</div>
+                    <h3>The Unexpected</h3>
+                    <p>We both said it would never happen. Guess we were wrong about that. Or maybe we're still figuring it out.</p>
+                </div>
+
+                <div class="moment">
+                    <div class="moment-icon">🤫</div>
+                    <h3>Our Secret Hangouts</h3>
+                    <p>Your strict parents made things complicated, but somehow we managed. Those rare moments became something special.</p>
+                </div>
+
+                <div class="moment">
+                    <div class="moment-icon">🌙</div>
+                    <h3>Real Conversations</h3>
+                    <p>At my place where we could actually talk without worrying. Those deep talks meant more than I probably showed.</p>
+                </div>
+
+                <div class="moment">
+                    <div class="moment-icon">💜</div>
+                    <h3>Honey & Thaarki</h3>
+                    <p>Our weird nicknames for each other. It's our thing, and honestly, I wouldn't have it any other way.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Photo Gallery Section -->
+        <div class="section">
+            <h2>📸 Some Moments Captured</h2>
+            <p style="text-align: center; margin-bottom: 20px; opacity: 0.9; font-style: italic;">
+                A few memories worth keeping 💜
+            </p>
+            
+            <div class="photo-gallery">
+                <div class="photo-card">
+                    <img src="photo1.jpeg" alt="Her Photo" style="width: 100%; height: 320px; object-fit: cover;">
+                    <div class="photo-caption">
+                        "That smile that makes me forget what I was even saying"
+                    </div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo2.jpeg" alt="Us Together" style="width: 100%; height: 320px; object-fit: cover;">
+                    <div class="photo-caption">
+                        "One of those rare moments we got to hang out - I'm hiding but she's shining"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Message -->
+        <footer>
+            <div class="final-message">
+                Ten years of knowing you, Thaarki.<br>
+                Here's to whatever comes next. 💜🖤
+            </div>
+            <div class="kuromi-footer">💜 🖤 💕 🖤 💜</div>
+            <div class="signature">
+                From,<br>
+                Honey
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
